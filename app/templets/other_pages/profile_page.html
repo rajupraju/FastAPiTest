@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberChat | Profile</title>
+    <link rel="stylesheet" href="/static/css/profile.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">CYBERCHAT</div>
+    <nav>
+        <a href="/index">Home</a>
+        <a href="/profile" class="active-link">Profile</a>
+        <a href="#">Network</a>
+        <a href="#">Messages</a>
+        <a href="#">Logout</a>
+    </nav>
+</header>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+        <div class="avatar"></div>
+        <h2>{{rec.name}}</h2>
+        <p class="role">{{rec.org}}</p>
+
+        <div class="stats">
+            <div>
+                <h3>128</h3>
+                <span>Connections</span>
+            </div>
+            <div>
+                <h3>42</h3>
+                <span>Posts</span>
+            </div>
+            <div>
+                <h3>99%</h3>
+                <span>Security Level</span>
+            </div>
+        </div>
+
+        <button class="edit-btn">Edit Profile</button>
+    </div>
+
+</div>
+
+</body>
+</html>

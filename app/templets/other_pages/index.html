@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberChat</title>
+    <link rel="stylesheet" href="/static/css/index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">CYBERCHAT</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Network</a>
+        <a href="#">Messages</a>
+        <a href="#">Alerts</a>
+        <a href="/profile">Profile</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+    <aside class="sidebar-left">
+        <input type="text" placeholder="Search user..." class="search">
+
+        <ul class="menu">
+            <li class="active">Chats</li>
+            <li>Friends</li>
+            <li>Groups</li>
+            <li>Feed</li>
+            <li>Settings</li>
+        </ul>
+
+        <button class="new-chat">+ Initiate Chat</button>
+    </aside>
+
+    <!-- CHAT SECTION -->
+    <main class="chat-section">
+
+        <div class="chat-header">
+            <h3 id="chatWith">Select a user</h3>
+            <span class="status" id="chatStatus"></span>
+        </div>
+
+
+        <div class="chat-messages" id="chatMessages">
+
+            <div class="message left">
+                <p>> Connection established...</p>
+            </div>
+
+            <div class="message right">
+                <p>> System secure. Ready.</p>
+            </div>
+
+            <div class="message left">
+                <p>> Uploading payload...</p>
+            </div>
+
+            <div class="message right">
+                <p>> Access granted ✔</p>
+            </div>
+
+        </div>
+
+        <div class="chat-input">
+            <input type="text"  id="messageInput" placeholder="Type command...">
+            <buttontype="button" id="sendBtn">Send</button>
+        </div>
+
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="sidebar-right">
+
+        <div class="panel">
+            <h4>Notifications</h4>
+            <ul>
+                <li>⚠ New login detected</li>
+                <li>✔ Friend request accepted</li>
+            </ul>
+        </div>
+
+        <div class="panel">
+            <h4>Online Nodes</h4>
+            <ul  id="onlineUsers">
+                
+            </ul>
+        </div>
+
+    </aside>
+
+</div>
+<script src="/static/jss/index.js"></script>
+</body>
+</html>

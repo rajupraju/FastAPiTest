@@ -1,0 +1,6 @@
+{
+  "name": "FastAPI Dev",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "api",
+  "workspaceFolder": "/app"
+}

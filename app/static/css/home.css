@@ -1,0 +1,101 @@
+/* ===== NAVBAR ===== */
+.navbar {
+    background: #111;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #00ff88;
+}
+
+.navbar a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #00ff88;
+}
+
+.navbar a:hover,
+.active-link {
+    text-shadow: 0 0 8px #00ff88;
+}
+
+/* ===== HOME PAGE ===== */
+.home-container {
+    display: flex;
+    padding: 20px;
+}
+
+.left-panel,
+.right-panel {
+    width: 250px;
+    background: #111;
+    padding: 20px;
+    border: 1px solid #00ff88;
+}
+
+.feed {
+    flex: 1;
+    margin: 0 20px;
+}
+
+.post {
+    background: #111;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #00ff88;
+}
+
+.post h4 {
+    margin-bottom: 10px;
+}
+
+.time {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* ===== PROFILE PAGE ===== */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.profile-card {
+    background: #111;
+    padding: 40px;
+    text-align: center;
+    border: 1px solid #00ff88;
+    width: 400px;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    background: #00ff88;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+}
+
+.role {
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+}
+
+.edit-btn {
+    padding: 10px 20px;
+    background: #00ff88;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.edit-btn:hover {
+    box-shadow: 0 0 10px #00ff88;
+}

@@ -1,0 +1,217 @@
+/* GENERAL STYLES */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f6f5f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* MAIN CONTAINER */
+.container {
+    position: relative;
+    width: 768px;
+    max-width: 100%;
+    min-height: 480px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.25), 
+                0 10px 10px rgba(0,0,0,0.22);
+    overflow: hidden;
+}
+
+/* FORM CONTAINERS */
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+}
+
+.sign-in-container {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+}
+
+.sign-up-container {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* FORM STYLE */
+form {
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 0 50px;
+    height: 100%;
+    justify-content: center;
+    text-align: center;
+}
+
+form input {
+    padding: 12px;
+    margin: 8px 0;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* BUTTONS */
+button {
+    border: none;
+    padding: 12px 20px;
+    background: #4a90e2;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+button.ghost {
+    background: transparent;
+    border: 2px solid #fff;
+}
+
+/* OVERLAY */
+.overlay-container {
+    position: absolute;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 100;
+}
+
+.overlay {
+    background: linear-gradient(120deg, #4a90e2, #9013fe);
+    color: white;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.overlay-panel {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 40px;
+    text-align: center;
+    top: 0;
+    height: 100%;
+    width: 50%;
+}
+
+/* POSITIONING */
+.overlay-left {
+    transform: translateX(-20%);
+}
+
+.overlay-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+/* ACTIVE STATE */
+.container.sign-up-mode .sign-in-container {
+    transform: translateX(100%);
+}
+
+.container.sign-up-mode .sign-up-container {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+}
+
+.container.sign-up-mode .overlay-container {
+    transform: translateX(-100%);
+}
+
+.container.sign-up-mode .overlay {
+    transform: translateX(-50%);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+        border-radius: 0;
+    }
+}
+
+/* GENDER SELECTOR STYLES */
+.gender-selector {
+    margin: 15px 0 25px 0;
+    text-align: left;
+}
+
+.gender-selector p {
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+}
+
+.gender-options {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.gender-btn {
+    position: relative;
+    cursor: pointer;
+    flex: 1;
+    min-width: 80px;
+}
+
+.gender-btn input {
+    display: none;
+}
+
+.gender-btn span {
+    display: block;
+    padding: 10px 20px;
+    text-align: center;
+    border: 2px solid #4a90e2;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    color: #4a90e2;
+    font-weight: 500;
+    user-select: none;
+}
+
+.gender-btn input:checked + span {
+    background-color: #4a90e2;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.gender-btn span:hover {
+    border-color: #357ABD;
+}
+
+/* RESPONSIVE: Stack on smaller screens */
+@media (max-width: 480px) {
+    .gender-options {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
