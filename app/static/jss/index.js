@@ -46,13 +46,6 @@ function selectUser(element, username) {
     // 🔹 Clear old chat messages
     document.getElementById("chatMessages").innerHTML = "";
 
-    if (pendingMessages[username]) {
-        pendingMessages[username].forEach(msg => {
-            appendMessage(msg, "left");
-        });
-    }
-
-
     console.log("Chat switched to:", username);
 }
 

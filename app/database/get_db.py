@@ -1,21 +1,17 @@
 from app.database.databas import SessionLocal,Async_SessionLocal
 
 
-def get_db():
+async def get_db():
     db=SessionLocal()
     try:
         yield db
     finally:
-        db.close()
+        await db.close()
         print("db session iss closed", flush=True)
 
 
-def async_get_db():
-    db=Async_SessionLocal()
-    try:
+async def async_get_db():
+    async with Async_SessionLocal() as db:
         yield db
-    finally:
-        db.close()
-        print("db session iss closed", flush=True)
 
 

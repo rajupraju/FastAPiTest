@@ -1,7 +1,7 @@
 from fastapi import WebSocket,WebSocketDisconnect, APIRouter,Depends
 from typing import Dict
 from app.core.Auth.tokens import access_tocken_secret,algorithmss
-from app.database.get_db import async_get_db
+from app.database.get_db import Async_SessionLocal
 from app.models.user import user
 from jose import jwt, JWTError
 from sqlalchemy import select
@@ -18,7 +18,7 @@ async def brodcast_online_users():
 
 
 @routerWebsocket.websocket("/ws")
-async def websocket_endpoint(websocket:WebSocket,db=Depends(async_get_db)):
+async def websocket_endpoint(websocket:WebSocket):
     token = websocket.cookies.get("access_token")
     print("tokensss="+token)
     if not token:
@@ -31,7 +31,11 @@ async def websocket_endpoint(websocket:WebSocket,db=Depends(async_get_db)):
     except:
         await websocket.close()
         return
-    result = await db.execute( select(user).where(user.id == user_id))
+     # DB session MUST be short-lived
+    async with Async_SessionLocal() as db:
+        result = await db.execute(
+            select(user).where(user.id == user_id)
+        )
     record = result.scalars().first()
     
     if record:
